@@ -4,7 +4,7 @@ let noClaimBonus = true;
 let documentsValid = true;
 let premium = 0;
 
-if (!documentsValid) {
+if (documentsValid == false) {
     console.log("Insurance Renewal Rejected");
 }
 else {
@@ -19,11 +19,11 @@ else {
         premium = 20000;
     }
 
-    if (previousAccident) {
+    if (previousAccident == true) {
         premium = premium + (premium * 15 / 100);
     }
 
-    if (noClaimBonus) {
+    if (noClaimBonus == true) {
         premium = premium - (premium * 10 / 100);
     }
 
