@@ -1,29 +1,31 @@
-
 let vehicleType = "Car";
 let engineProblem = true;
 let spareParts = true;
-let warranty = false;
+let warrantyValid = false;
 
-let amount = 0;
+let cost = 0;
 
 switch (vehicleType) {
     case "Car":
-        amount = 5000;
+        cost = 5000;
         break;
 
     case "Bike":
-        amount = 2000;
+        cost = 2000;
         break;
 
     case "Van":
-        amount = 7000;
+        cost = 7000;
         break;
 
     default:
         console.log("Invalid Vehicle Type");
 }
 
-if (amount > 0) {
+if (vehicleType == "Car" ||
+    vehicleType == "Bike" ||
+    vehicleType == "Van") {
+
     let repairCharge = 0;
 
     if (engineProblem) {
@@ -34,12 +36,11 @@ if (amount > 0) {
         repairCharge += 2000;
     }
 
-    if (warranty) {
+    if (warrantyValid) {
         repairCharge = 0;
     }
 
-    amount += repairCharge;
+    cost = cost + repairCharge;
 
-    console.log("Vehicle Type: " + vehicleType);
-    console.log("Final Service Cost: Rs. " + amount);
+    console.log("Final Service Cost: Rs." + cost);
 }

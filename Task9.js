@@ -1,6 +1,5 @@
-
 let plan = "Quarterly";
-let personalTrainer = true;
+let trainer = true;
 let locker = true;
 let paymentSuccessful = true;
 let activeMembership = true;
@@ -25,23 +24,25 @@ switch (plan) {
 }
 
 if (amount > 0) {
-    if (personalTrainer) {
-        amount += 5000;
-    }
-
-    if (locker) {
-        amount += 1000;
-    }
 
     if (paymentSuccessful) {
-        if (activeMembership) {
-            console.log("Membership Renewal Successful");
-        }
-        else {
-            console.log("New Membership Successful");
+
+        if (trainer) {
+            amount += 5000;
         }
 
-        console.log("Final Amount: Rs. " + amount);
+        if (locker) {
+            amount += 1000;
+        }
+
+        if (activeMembership) {
+            console.log("Membership Renewal");
+        }
+        else {
+            console.log("New Membership");
+        }
+
+        console.log("Final Amount: Rs." + amount);
     }
     else {
         console.log("Payment Failed");

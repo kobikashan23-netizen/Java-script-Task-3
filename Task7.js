@@ -1,49 +1,49 @@
-
-let membership = "Premium";
 let membershipActive = true;
+let membershipType = "Premium";
 let borrowedBooks = 3;
 let overdueBooks = false;
 let bookAvailable = true;
 
 let maxBooks = 0;
 
-switch (membership) {
-    case "Basic":
-        maxBooks = 2;
-        break;
+if (membershipActive) {
 
-    case "Premium":
-        maxBooks = 5;
-        break;
+    switch (membershipType) {
+        case "Basic":
+            maxBooks = 2;
+            break;
 
-    case "Gold":
-        maxBooks = 10;
-        break;
+        case "Premium":
+            maxBooks = 5;
+            break;
 
-    default:
-        console.log("Invalid Membership Type");
-}
+        case "Gold":
+            maxBooks = 10;
+            break;
 
-if (maxBooks > 0) {
-    if (membershipActive) {
+        default:
+            console.log("Invalid Membership Type");
+    }
+
+    if (maxBooks > 0) {
         if (borrowedBooks < maxBooks) {
             if (!overdueBooks) {
                 if (bookAvailable) {
                     console.log("Book Issued Successfully");
                 }
                 else {
-                    console.log("Book is not available");
+                    console.log("Book Not Available");
                 }
             }
             else {
-                console.log("You have overdue books");
+                console.log("Please Return Overdue Books");
             }
         }
         else {
             console.log("Borrowing Limit Reached");
         }
     }
-    else {
-        console.log("Membership is not active");
-    }
+}
+else {
+    console.log("Membership is Not Active");
 }
