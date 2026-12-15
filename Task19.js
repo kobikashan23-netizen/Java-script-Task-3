@@ -1,4 +1,3 @@
-
 let materialType = "Cement";
 let quantity = 100;
 
@@ -11,25 +10,20 @@ let managerApproved = true;
 
 let pricePerUnit = 0;
 
-switch (materialType) {
-    case "Cement":
-        pricePerUnit = 2500;
-        break;
-
-    case "Steel":
-        pricePerUnit = 5000;
-        break;
-
-    case "Sand":
-        pricePerUnit = 1500;
-        break;
-
-    case "Bricks":
-        pricePerUnit = 50;
-        break;
-
-    default:
-        console.log("Invalid Material Type");
+if (materialType == "Cement") {
+    pricePerUnit = 2500;
+}
+else if (materialType == "Steel") {
+    pricePerUnit = 5000;
+}
+else if (materialType == "Sand") {
+    pricePerUnit = 1500;
+}
+else if (materialType == "Bricks") {
+    pricePerUnit = 50;
+}
+else {
+    console.log("Invalid Material Type");
 }
 
 if (pricePerUnit > 0) {
